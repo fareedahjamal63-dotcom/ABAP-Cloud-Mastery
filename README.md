@@ -21,10 +21,10 @@ Welcome to my portfolio! This repository tracks my practical experience and proj
 
 ### Pillar 2: Methods & Parameter Types
 - Designing parameter signatures using `IMPORTING`, `EXPORTING`, and `CHANGING`.
-- Writing functional methods with `RETURNING VALUE(...)` for clean, single-line inline calls.
+  
 
 ### Database Integration (ABAP SQL)
-- Programmatic data insertion (`INSERT ztable FROM @(...)`).
+- Programmatic data insertion (`INSERT zinventory_101 FROM @(...)`).
 - Database querying using modern `SELECT SINGLE` syntax and inline data declarations (`@DATA(...)`).
 
 ---
