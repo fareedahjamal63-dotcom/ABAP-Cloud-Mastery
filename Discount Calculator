@@ -1,0 +1,56 @@
+"======================================================================
+" Class Name  : ZCL_JOULE_TEST
+" Description : ABAP Cloud Functional Method Example (Discount Calculator)
+" Concepts    : Object-Oriented ABAP, Functional Methods, Inline Declarations
+"======================================================================
+CLASS zcl_joule_test DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    " Console output interface for ABAP Cloud execution
+    INTERFACES if_oo_adt_classrun.
+
+  PRIVATE SECTION.
+    " Helper method to calculate item discounts based on initial price
+    " - IMPORTING: Accepts integer price input
+    " - RETURNING: Outputs calculated discounted price as integer
+    METHODS calculate_discount
+      IMPORTING iv_original_price TYPE i
+      RETURNING VALUE(rv_discounted_price) TYPE i.
+
+ENDCLASS.
+
+
+CLASS zcl_joule_test IMPLEMENTATION.
+
+  " Driver method executed automatically by ADT console
+  METHOD if_oo_adt_classrun~main.
+
+    " 1. Declare base item price using inline variable assignment
+    DATA(lv_price) = 150.
+
+    " 2. Call functional method and catch return value inline
+    DATA(lv_discount) = calculate_discount( lv_price ).
+
+    " 3. Output results using string template expressions
+    out->write( |ITEM PRICE = { lv_price }| ).
+    out->write( |ITEM DISCOUNTED PRICE = { lv_discount }| ).
+
+  ENDMETHOD.
+
+
+  " Functional Method Implementation: Business logic for tier pricing
+  METHOD calculate_discount.
+
+    " Apply threshold condition
+    IF iv_original_price > 200.
+      rv_discounted_price = iv_original_price - 50.
+    ELSE.
+      rv_discounted_price = iv_original_price - 10.
+    ENDIF.
+
+  ENDMETHOD.
+
+ENDCLASS.
